@@ -1,4 +1,11 @@
 import labPhoto from "@/assets/coffee-lab.jpg";
+import cafeIniciantes from "@/assets/cursos/cafe-para-iniciantes.jpg";
+import metodosFiltrados from "@/assets/cursos/metodos-filtrados.jpg";
+import experienciaSensorial from "@/assets/cursos/experiencia-sensorial.jpg";
+import baristaFundamental from "@/assets/cursos/barista-fundamental.jpg";
+import baristaCientifico from "@/assets/cursos/barista-cientifico.jpg";
+import cienciaCoado from "@/assets/cursos/ciencia-do-coado.jpg";
+import oficinaSensorial from "@/assets/cursos/oficina-sensorial.jpg";
 
 export const WHATSAPP_NUMBER = "5511998772919";
 
@@ -86,3 +93,233 @@ export const courses: Course[] = [
 ];
 
 export const activeCourses = (items: Course[]) => items.filter((course) => course.active);
+
+/* ---------- Catálogo de cursos (fonte: catálogo do WhatsApp da Cafeística) ---------- */
+
+export type CatalogCategory = "rapidos" | "formacao" | "imersoes";
+
+export const catalogCategories: { id: CatalogCategory; label: string; description: string }[] = [
+  {
+    id: "rapidos",
+    label: "Cursos rápidos",
+    description: "Cafeística Lab Express: o primeiro passo no café de qualidade.",
+  },
+  {
+    id: "formacao",
+    label: "Formação barista",
+    description: "Para quem quer trabalhar com café, do básico ao avançado.",
+  },
+  {
+    id: "imersoes",
+    label: "Imersões avançadas",
+    description: "Um dia inteiro de prática para aprofundar técnica e sensorial.",
+  },
+];
+
+export interface CatalogCourse {
+  id: string;
+  category: CatalogCategory;
+  name: string;
+  level: string;
+  summary: string;
+  highlights: string[];
+  duration: string | null;
+  price: number | null;
+  oldPrice: number | null;
+  priceNote: string | null;
+  date: string | null;
+  vacancies: number | null;
+  photo: string | null;
+  active: boolean;
+}
+
+export const catalog: CatalogCourse[] = [
+  {
+    id: "cafe-para-iniciantes",
+    category: "rapidos",
+    name: "Café para Iniciantes",
+    level: "Curso rápido",
+    summary:
+      "Quer aprender a escolher e preparar cafés incríveis de forma descomplicada? Vem descobrir os segredos do café, da semente à xícara.",
+    highlights: [
+      "A cultura do café no Brasil e seu caminho até a sua mesa",
+      "Diferenças entre espécies e categorias de café",
+      "Degustação guiada de diferentes cafés e métodos de preparo",
+    ],
+    duration: null,
+    price: 300,
+    oldPrice: 350,
+    priceNote: null,
+    date: null,
+    vacancies: null,
+    photo: cafeIniciantes,
+    active: true,
+  },
+  {
+    id: "metodos-filtrados",
+    category: "rapidos",
+    name: "Oficina de Métodos Filtrados",
+    level: "Curso rápido",
+    summary:
+      "Para quem quer explorar diferentes formas de extração e entender como cada método influencia no sabor da bebida.",
+    highlights: [
+      "Diferenças entre imersão e percolação na prática",
+      "Variáveis do preparo e ajustes para cada método",
+      "V60, Prensa Francesa, Clever, Koar, Aeropress e outros",
+    ],
+    duration: null,
+    price: 300,
+    oldPrice: 350,
+    priceNote: null,
+    date: null,
+    vacancies: null,
+    photo: metodosFiltrados,
+    active: true,
+  },
+  {
+    id: "experiencia-sensorial",
+    category: "rapidos",
+    name: "Experiência Sensorial",
+    level: "Curso rápido · Introdução aos sabores e aromas do café",
+    summary:
+      "Para quem quer ir além do básico e desenvolver um paladar mais apurado, entusiastas ou profissionais.",
+    highlights: [
+      "Introdução à análise sensorial e percepção",
+      "Exercícios referenciais de gosto, aroma e sabor",
+      "Relação entre perfis de sabor, torra, origem e processamento",
+    ],
+    duration: null,
+    price: 350,
+    oldPrice: 400,
+    priceNote: null,
+    date: null,
+    vacancies: null,
+    photo: experienciaSensorial,
+    active: true,
+  },
+  {
+    id: "espresso-cappuccino",
+    category: "rapidos",
+    name: "Oficina de Espresso e Cappuccino",
+    level: "Curso rápido",
+    summary: "Prática de espresso e vaporização de leite para preparar um cappuccino de cafeteria.",
+    highlights: [],
+    duration: null,
+    price: 350,
+    oldPrice: 400,
+    priceNote: null,
+    date: null,
+    vacancies: null,
+    photo: null,
+    active: true,
+  },
+  {
+    id: "barista-fundamental",
+    category: "formacao",
+    name: "Barista Fundamental",
+    level: "Curso de formação · Nível básico",
+    summary:
+      "História e cultura do café, técnicas profissionais de preparo e bebidas clássicas de cafeteria, com turmas de até 4 alunos.",
+    highlights: [
+      "Espresso, métodos filtrados e cappuccino",
+      "Formação de sabores e atributos sensoriais",
+      "Limpeza, manutenção e fluxo de trabalho",
+    ],
+    duration: "16 horas · 2 dias",
+    price: 990,
+    oldPrice: 1250,
+    priceNote: "R$ 990 à vista no Pix ou R$ 1.250 em 3x no cartão",
+    date: null,
+    vacancies: 4,
+    photo: baristaFundamental,
+    active: true,
+  },
+  {
+    id: "barista-cientifico",
+    category: "formacao",
+    name: "Formação Barista Científico",
+    level: "Nível intermediário / avançado",
+    summary:
+      "Curso intensivo que combina ciência, técnica e sensorialidade no preparo de cafés, com criação de receitas.",
+    highlights: [
+      "Análise sensorial, lógica e cinética da extração",
+      "Espresso, vaporização de leite e filtrados",
+      "Requer formação barista básica",
+    ],
+    duration: "24 horas · 3 dias",
+    price: 2400,
+    oldPrice: 2550,
+    priceNote: null,
+    date: null,
+    vacancies: null,
+    photo: baristaCientifico,
+    active: true,
+  },
+  {
+    id: "ciencia-do-coado",
+    category: "imersoes",
+    name: "Ciência do Coado",
+    level: "Imersão · Nível intermediário / avançado",
+    summary:
+      "Domine as variáveis e a lógica do preparo para buscar o melhor sabor em qualquer método.",
+    highlights: [
+      "Cinética, taxa de extração e TDS",
+      "Influência do terroir, pós-colheita e torra",
+      "Calibração sensorial e criação de receitas",
+    ],
+    duration: "8 horas · 9h às 17h",
+    price: 850,
+    oldPrice: 950,
+    priceNote: null,
+    date: null,
+    vacancies: null,
+    photo: cienciaCoado,
+    active: true,
+  },
+  {
+    id: "oficina-sensorial",
+    category: "imersoes",
+    name: "Oficina Sensorial para Cafés",
+    level: "Imersão · Módulo imersivo",
+    summary:
+      "Desenvolva a habilidade de perceber, reconhecer e nomear os atributos e as notas sensoriais dos cafés.",
+    highlights: [
+      "Atributos e formação de sabores",
+      "Crossmodalidade e exercícios guiados com kit de aromas",
+      "Gostos básicos, acidez e descritores sensoriais",
+    ],
+    duration: "8 horas · 9h30 às 17h30",
+    price: 850,
+    oldPrice: 950,
+    priceNote: null,
+    date: null,
+    vacancies: null,
+    photo: oficinaSensorial,
+    active: true,
+  },
+  {
+    id: "masterclass-espresso",
+    category: "imersoes",
+    name: "Masterclass Espresso e Bebidas Clássicas",
+    level: "Imersão",
+    summary: "Para quem quer elevar o nível do seu espresso e das bebidas clássicas de cafeteria.",
+    highlights: [],
+    duration: null,
+    price: 850,
+    oldPrice: 950,
+    priceNote: null,
+    date: null,
+    vacancies: null,
+    photo: null,
+    active: true,
+  },
+];
+
+export const activeCatalog = (items: CatalogCourse[]) => items.filter((item) => item.active);
+
+export const formatBRL = (value: number) =>
+  value.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+    minimumFractionDigits: value % 1 === 0 ? 0 : 2,
+  });

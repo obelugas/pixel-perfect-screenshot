@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+  activeCatalog,
   activeCourses,
+  catalog,
+  catalogCategories,
   contactMessage,
   courses,
   whatsappUrl,
@@ -32,5 +35,14 @@ describe("Cafeística contact and courses", () => {
         { ...first, id: "active", active: true },
       ]).map((course) => course.id),
     ).toEqual(["active"]);
+  });
+  it("keeps every catalog course in a known category with a price", () => {
+    const categories = catalogCategories.map((category) => category.id);
+    expect(catalog).toHaveLength(9);
+    for (const item of catalog) {
+      expect(categories).toContain(item.category);
+      expect(item.price).not.toBeNull();
+    }
+    expect(activeCatalog([{ ...catalog[0]!, active: false }])).toEqual([]);
   });
 });

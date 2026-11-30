@@ -16,7 +16,17 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Brand, WhatsAppIcon } from "@/components/cafeistica-brand";
-import { activeCourses, courses, contactMessage, whatsappUrl } from "@/lib/cafeistica";
+import {
+  activeCatalog,
+  activeCourses,
+  catalog,
+  catalogCategories,
+  contactMessage,
+  courses,
+  formatBRL,
+  whatsappUrl,
+  type CatalogCategory,
+} from "@/lib/cafeistica";
 import workshopPhoto from "@/assets/coffee-workshop.jpg";
 import educatorPhoto from "@/assets/coffee-educator.jpg";
 import labPhoto from "@/assets/coffee-lab.jpg";
@@ -77,6 +87,95 @@ function WhatsAppLink({
         {children}
       </a>
     </Button>
+  );
+}
+
+function CourseCatalog() {
+  const [category, setCategory] = useState<CatalogCategory>("rapidos");
+  const items = activeCatalog(catalog).filter((item) => item.category === category);
+  const current = catalogCategories.find((item) => item.id === category);
+
+  return (
+    <div className="catalog reveal" id="catalogo">
+      <div className="catalog-head">
+        <div>
+          <span className="catalog-script">escolha o seu curso</span>
+          <h3>Catálogo de cursos</h3>
+        </div>
+        <div className="catalog-tabs" role="tablist" aria-label="Categorias de cursos">
+          {catalogCategories.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={item.id === category}
+              className={item.id === category ? "is-active" : ""}
+              onClick={() => setCategory(item.id)}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      </div>
+      {current && <p className="catalog-description">{current.description}</p>}
+      <div className={`catalog-grid count-${items.length}`}>
+        {items.map((item) => (
+          <article key={item.id} className="catalog-card">
+            <div className="catalog-photo">
+              {item.photo ? (
+                <img src={item.photo} alt={`Arte do curso ${item.name}`} loading="lazy" />
+              ) : (
+                <div className="catalog-photo-fallback">
+                  <Coffee aria-hidden="true" />
+                  <span>Cafeística Lab</span>
+                </div>
+              )}
+            </div>
+            <div className="catalog-body">
+              <span className="catalog-level">{item.level}</span>
+              <h4>{item.name}</h4>
+              <p>{item.summary}</p>
+              {item.highlights.length > 0 && (
+                <ul>
+                  {item.highlights.map((highlight) => (
+                    <li key={highlight}>
+                      <Check aria-hidden="true" />
+                      {highlight}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {(item.duration || item.date || item.vacancies !== null) && (
+                <div className="catalog-meta">
+                  {item.duration && <span>{item.duration}</span>}
+                  {item.date && <span>{item.date}</span>}
+                  {item.vacancies !== null && <span>Até {item.vacancies} alunos</span>}
+                </div>
+              )}
+              <div className="catalog-foot">
+                {item.price !== null && (
+                  <div className="catalog-price">
+                    {item.oldPrice !== null && <s>{formatBRL(item.oldPrice)}</s>}
+                    <strong>{formatBRL(item.price)}</strong>
+                    {item.priceNote && <small>{item.priceNote}</small>}
+                  </div>
+                )}
+                <a
+                  className="catalog-cta"
+                  href={whatsappUrl(
+                    `Olá, Cafeística! Tenho interesse no curso ${item.name}. Quais são as próximas turmas?`,
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Quero me inscrever <ArrowRight aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -306,6 +405,7 @@ function Index() {
                 </a>
               ))}
             </div>
+            <CourseCatalog />
             <div className="agenda reveal">
               <div>
                 <h3>Agenda de cursos</h3>
