@@ -1,0 +1,36 @@
+import { describe, expect, it } from "vitest";
+import {
+  activeCourses,
+  contactMessage,
+  courses,
+  whatsappUrl,
+  WHATSAPP_NUMBER,
+} from "@/lib/cafeistica";
+
+describe("Cafeística contact and courses", () => {
+  it("uses the single official WhatsApp number", () => {
+    expect(WHATSAPP_NUMBER).toBe("5511998772919");
+    expect(new URL(whatsappUrl("Olá! Quero café & cursos.")).pathname).toBe("/5511998772919");
+  });
+  it("encodes the complete submitted form into the WhatsApp message", () => {
+    const message = contactMessage({
+      name: "Ana",
+      city: "São Paulo",
+      interest: "Rotulagem",
+      message: "Quero revisar café & origem.",
+    });
+    expect(new URL(whatsappUrl(message)).searchParams.get("text")).toBe(
+      "Olá, Cafeística!\nMeu nome é Ana.\nCidade: São Paulo\nInteresse: Rotulagem\n\nQuero revisar café & origem.",
+    );
+  });
+  it("does not display inactive courses", () => {
+    const first = courses[0];
+    if (!first) throw new Error("Expected initial course");
+    expect(
+      activeCourses([
+        { ...first, active: false },
+        { ...first, id: "active", active: true },
+      ]).map((course) => course.id),
+    ).toEqual(["active"]);
+  });
+});

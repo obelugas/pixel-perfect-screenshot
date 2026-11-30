@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,4 +28,11 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
+
+## Application architecture
+
+- Keep the institutional experience on the index route with section anchors, because this site is intentionally a single page.
+- Store course content in a typed data module with nullable scheduling fields and an active filter, so an administrative source can replace it later without inventing availability.
+- Build all WhatsApp destinations through the shared number and message helpers; the contact form opens WhatsApp and has no server persistence.
