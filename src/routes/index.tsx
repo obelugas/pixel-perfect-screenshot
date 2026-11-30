@@ -484,7 +484,7 @@ function Index() {
               >
                 <img
                   src={workshopPhoto}
-                  alt="Experiência de degustação e conversa sobre café em grupo"
+                  alt="Andrea em uma conversa sobre café"
                   width={1200}
                   height={800}
                   loading="lazy"
@@ -528,7 +528,7 @@ function Index() {
               <img
                 className="educator-photo"
                 src={educatorPhoto}
-                alt="Educadora de café em um laboratório de barismo — foto ilustrativa"
+                alt="Andrea, fundadora da Cafeística"
                 width={800}
                 height={1008}
                 loading="lazy"
@@ -536,7 +536,7 @@ function Index() {
               <img
                 className="lab-photo"
                 src={labPhoto}
-                alt="Laboratório de ensino de café com equipamentos profissionais — foto ilustrativa"
+                alt="Andrea no Cafeística Lab"
                 width={1008}
                 height={752}
                 loading="lazy"
